@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Эзотерический Мир Таро</title>
+<style>
+    /* Общие стили */
+    html, body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+        background:
+            linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+            url('Gadalka1.png') no-repeat center center fixed;
+        background-size: cover;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        padding: 15px;
+        background: rgba(0, 0, 0, 0.6);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        flex-wrap: wrap;
+    }
+    nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1.1em;
+    }
+    nav a:hover {
+        text-decoration: underline;
+    }
+    header {
+        text-align: center;
+        padding: 60px 20px 30px 20px;
+        text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+    }
+    h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+
+    .services {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto 40px auto;
+    }
+    .service {
+        background: rgba(255,255,255,0.1);
+        border-radius: 12px;
+        padding: 20px;
+        width: 280px;
+        text-align: center;
+        backdrop-filter: blur(6px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease;
+        color: white;
+    }
+    .service.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .service h3 {
+        margin-bottom: 5px;
+    }
+    .service p {
+        font-size: 1.1em;
+        margin-bottom: 15px;
+    }
+    .service button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 6px;
+        background: #9b59b6;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s ease;
+    }
+    .service button:hover {
+        background: #b37ed6;
+    }
+
+    form {
+        background: rgba(0,0,0,0.6);
+        padding: 20px;
+        max-width: 400px;
+        margin: 0 auto 60px auto;
+        border-radius: 12px;
+        backdrop-filter: blur(6px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease;
+        color: white;
+    }
+    form.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    form h2 {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+    form input, form select, form button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 6px;
+        font-size: 1em;
+        box-sizing: border-box;
+    }
+    form button {
+        background: #9b59b6;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s ease;
+    }
+    form button:hover {
+        background: #b37ed6;
+    }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        background: rgba(0,0,0,0.6);
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        color: white;
+    }
+    footer a {
+        color: white;
+        font-size: 2em;
+        transition: transform 0.3s ease;
+    }
+    footer a:hover {
+        transform: scale(1.2);
+    }
+
+    /* Адаптивность */
+    @media (max-width: 768px) {
+        h1 {
+            font-size: 2em;
+        }
+        .services {
+            flex-direction: column;
+            align-items: center;
+        }
+        .service {
+            width: 90%;
+        }
+        form {
+            width: 90%;
+            margin-bottom: 40px;
+        }
+        nav {
+            gap: 10px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Главная</a>
+    <a href="reviews.html">Отзывы</a>
+    <a href="certificates.html">Сертификаты</a>
+</nav>
+
+<header>
+    <h1>Эзотерический Мир Таро</h1>
+    <p>Погрузитесь в магию предсказаний и откройте свой путь</p>
+</header>
+
+<section class="services">
+    <div class="service">
+        <h3>Гадание</h3>
+        <p>1000 грн</p>
+        <button onclick="selectService('Гадание - 1000 грн')">Записаться</button>
+    </div>
+    <div class="service">
+        <h3>Расклад</h3>
+        <p>1000 грн</p>
+        <button onclick="selectService('Расклад - 1000 грн')">Записаться</button>
+    </div>
+    <div class="service">
+        <h3>Годовой расклад</h3>
+        <p>6000 грн</p>
+        <button onclick="selectService('Годовой расклад - 6000 грн')">Записаться</button>
+    </div>
+</section>
+
+<form id="bookingForm" onsubmit="sendToTelegram(event)">
+    <h2>Записаться на услугу</h2>
+    <input type="text" id="name" placeholder="Ваше имя" required />
+    <input type="tel" id="phone" placeholder="Телефон" required />
+    <label>Дата:</label>
+    <select id="day" required>
+        <option value="">Выберите число</option>
+        <script>
+            for(let d=1; d<=31; d++) {
+                document.write(`<option value="${d}">${d}</option>`);
+            }
+        </script>
+    </select>
+    <p style="text-align:center; margin-top:5px;">Месяц: <span id="monthName"></span></p>
+    <label>Время:</label>
+    <select id="time" required>
+        <option value="">Выберите время</option>
+        <option>10:00</option>
+        <option>12:00</option>
+        <option>14:00</option>
+        <option>16:00</option>
+        <option>18:00</option>
+    </select>
+    <input type="hidden" id="service" />
+    <button type="submit">Подтвердить запись</button>
+</form>
+
+<footer>
+    <a href="https://t.me/kreal300" target="_blank" aria-label="Telegram">📩</a>
+    <a href="https://instagram.com/your_instagram" target="_blank" aria-label="Instagram">📷</a>
+</footer>
+
+<script>
+function selectService(service) {
+    document.getElementById('service').value = service;
+    document.getElementById('bookingForm').scrollIntoView({behavior: 'smooth'});
+}
+
+// Автоматическое определение текущего месяца
+const monthsRu = ["Января","Февраля","Марта","Апреля","Мая","Июня","Июля","Августа","Сентября","Октября","Ноября","Декабря"];
+document.getElementById('monthName').textContent = monthsRu[new Date().getMonth()];
+
+function sendToTelegram(event) {
+    event.preventDefault();
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const day = document.getElementById('day').value;
+    const month = document.getElementById('monthName').textContent;
+    const time = document.getElementById('time').value;
+    const service = document.getElementById('service').value || 'Не выбрано';
+
+    const message = `Новая запись:%0AИмя: ${name}%0AТелефон: ${phone}%0AДата: ${day} ${month}%0AВремя: ${time}%0AУслуга: ${service}`;
+    window.open(`https://t.me/kreal300?text=${message}`, '_blank');
+}
+
+// Анимация появления элементов при скролле
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.service, form').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
